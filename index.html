@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO PRIMARY ===== -->
+<title>Simulateur Intérêts Composés 2025 — Calcul gratuit avec fiscalité &amp; inflation</title>
+<meta name="description" content="Calculez l'évolution de votre épargne avec les intérêts composés. Simulateur gratuit incluant fiscalité (PFU 30%), inflation, versements progressifs, comparateur de scénarios et tableau annuel détaillé.">
+<meta name="keywords" content="intérêts composés, simulateur, calcul épargne, investissement, PFU, flat tax, inflation, capitalisation, versement mensuel, placement financier, rendement, objectif épargne">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Simulateur Intérêts Composés">
+<link rel="canonical" href="https://votre-domaine.fr/interets-composes/">
+
+<!-- ===== OPEN GRAPH ===== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulateur Intérêts Composés — Calcul épargne gratuit">
+<meta property="og:description" content="Visualisez la puissance des intérêts composés. Fiscalité, inflation, versements progressifs et comparateur de scénarios inclus.">
+<meta property="og:url" content="https://votre-domaine.fr/interets-composes/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Simulateur Financier">
+
+<!-- ===== TWITTER CARD ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulateur Intérêts Composés gratuit">
+<meta name="twitter:description" content="Calculez la croissance de votre épargne avec fiscalité et inflation réelles.">
+
+<!-- ===== STRUCTURED DATA ===== -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Simulateur d'Intérêts Composés",
+      "url":"https://votre-domaine.fr/interets-composes/",
+      "description":"Outil gratuit de simulation d'intérêts composés avec fiscalité PFU, inflation et versements périodiques progressifs.",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Web",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+      "inLanguage":"fr"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Comment fonctionnent les intérêts composés ?","acceptedAnswer":{"@type":"Answer","text":"Les intérêts composés signifient que les intérêts s'ajoutent au capital et produisent eux-mêmes des intérêts. La formule est C × (1 + r/n)^(n×t)."}},
+        {"@type":"Question","name":"Comment est calculée la fiscalité ?","acceptedAnswer":{"@type":"Answer","text":"La fiscalité (PFU 30% par défaut) s'applique uniquement sur les plus-values, c'est-à-dire la différence entre le capital final et le total des sommes versées."}},
+        {"@type":"Question","name":"Qu'est-ce que la règle des 72 ?","acceptedAnswer":{"@type":"Answer","text":"Divisez 72 par le taux annuel pour estimer en combien d'années votre capital doublera. À 7%, cela donne 72/7 ≈ 10,3 ans."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- ===== ADSENSE — remplacez ca-pub-XXXXXXXXXXXXXXXX par votre vrai ID ===== -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0e11;--bg2:#13161b;--bg3:#1a1e25;--bg4:rgba(34,39,48,.5);
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.14);
+  --gold:#c9a84c;--gold2:#e8c97a;--gold-dim:rgba(201,168,76,.12);
+  --teal:#4fc8b0;--blue:#5b8df6;--red:#e06060;
+  --text:#e8e4dc;--text2:#8a8880;--text3:#5a5855;
+  --r:12px;--rsm:7px;
+  --fd:'Playfair Display',Georgia,serif;
+  --ff:'DM Sans',sans-serif;
+  --fm:'DM Mono',monospace
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff);font-size:15px;line-height:1.6;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+
+/* HEADER */
+header{padding:2rem 2.5rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;flex-wrap:wrap;gap:8px}
+.logo{font-family:var(--fd);font-size:1.55rem;font-weight:400;letter-spacing:-.01em}
+.logo span{color:var(--gold)}
+.tagline{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+
+/* AD BANNER */
+.ad-banner{position:relative;z-index:1;text-align:center;padding:8px 2.5rem;background:var(--bg2);border-bottom:1px solid var(--border)}
+.ad-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+
+/* NAV */
+nav{display:flex;gap:2px;padding:0 2.5rem;border-bottom:1px solid var(--border);position:relative;z-index:1;overflow-x:auto}
+.tab{padding:.85rem 1.1rem;font-size:13px;font-family:var(--ff);color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;background:none;border-left:none;border-right:none;border-top:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* PAGES */
+main{position:relative;z-index:1}
+.page{display:none;padding:1.8rem 2.5rem 3rem}
+.page.active{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cols{display:grid;grid-template-columns:380px 1fr;gap:1.8rem;align-items:start}
+
+/* PANEL */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem}
+.ptitle{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:1.1rem}
+
+/* CTRL GROUP */
+.cg{margin-bottom:1rem}
+.cl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--text2);margin-bottom:6px}
+.cl small{font-size:12px;color:var(--text3)}
+.crow{display:flex;align-items:center;gap:8px}
+.crow input[type=range]{flex:1;height:3px;background:var(--border2);border-radius:2px;appearance:none;outline:none;cursor:pointer}
+.crow input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(201,168,76,.2);cursor:pointer;transition:box-shadow .2s}
+.crow input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(201,168,76,.25)}
+.crow input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);cursor:pointer}
+.ni{width:88px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:var(--rsm);padding:5px 8px;font-size:13px;font-family:var(--fm);outline:none;text-align:right;transition:border-color .2s}
+.ni:focus{border-color:var(--gold)}
+.ni::-webkit-inner-spin-button,.ni::-webkit-outer-spin-button{opacity:.4}
+.unit{font-size:12px;color:var(--text3);flex-shrink:0;min-width:14px}
+.presets{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.pbtn{padding:4px 9px;font-size:11px;font-family:var(--ff);background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:var(--rsm);cursor:pointer;transition:all .15s}
+.pbtn:hover{color:var(--text);border-color:var(--border2)}
+
+select{background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:var(--rsm);padding:6px 10px;font-size:13px;font-family:var(--ff);width:100%;outline:none;cursor:pointer;transition:border-color .2s}
+select:hover,select:focus{border-color:var(--gold)}
+
+.seg{display:flex;gap:3px}
+.sb{flex:1;padding:6px 4px;font-size:12px;font-family:var(--ff);background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:var(--rsm);cursor:pointer;text-align:center;transition:all .15s}
+.sb.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold2)}
+.sb:hover:not(.active){color:var(--text)}
+
+.tgrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.tgrow label:first-child{font-size:13px;color:var(--text2)}
+.tgl{position:relative;display:inline-block;width:38px;height:20px}
+.tgl input{opacity:0;width:0;height:0}
+.sl{position:absolute;inset:0;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;cursor:pointer;transition:.2s}
+.sl::before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:var(--text3);left:2px;top:2px;transition:.2s}
+.tgl input:checked+.sl{background:var(--gold-dim);border-color:var(--gold)}
+.tgl input:checked+.sl::before{background:var(--gold);transform:translateX(18px)}
+
+.div{border:none;border-top:1px solid var(--border);margin:1.1rem 0}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.4rem}
+.metrics.three{grid-template-columns:repeat(3,1fr)}
+.metric{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:13px 15px}
+.mlabel{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.mval{font-family:var(--fm);font-size:1.25rem;font-weight:500;color:var(--text)}
+.mval.g{color:var(--gold2)}.mval.t{color:var(--teal)}.mval.b{color:var(--blue)}.mval.r{color:var(--red)}
+.msub{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* CHART */
+.cwrap{position:relative;width:100%;height:300px}
+.ctitle{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+.li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.ld{width:10px;height:10px;border-radius:2px}
+
+/* TABLE */
+.twrap{overflow:auto;max-height:430px;border-radius:var(--rsm);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:13px}
+thead{position:sticky;top:0;background:var(--bg3);z-index:2}
+th{padding:9px 13px;text-align:right;font-weight:400;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:8px 13px;text-align:right;border-bottom:1px solid var(--border);color:var(--text2)}
+td:first-child{text-align:left;color:var(--text3)}
+tr:hover td{color:var(--text);background:var(--bg4)}
+td.p{color:var(--teal)}td.gt{color:var(--gold2)}td.n{color:var(--red)}
+tr:last-child td{border-bottom:none}
+
+/* COMPARE */
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:1.4rem}
+.scenario{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem}
+.sc1{border-top:2px solid var(--gold)}.sc2{border-top:2px solid var(--teal)}.sc3{border-top:2px solid var(--blue)}
+.sclabel{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.9rem;display:block}
+.sc1 .sclabel{color:var(--gold)}.sc2 .sclabel{color:var(--teal)}.sc3 .sclabel{color:var(--blue)}
+.scctrl{margin-bottom:9px}
+.scctrl label{font-size:11px;color:var(--text3);display:block;margin-bottom:3px}
+.scctrl input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:var(--rsm);font-family:var(--fm);font-size:13px;outline:none;transition:border-color .2s}
+.scctrl input:focus{border-color:var(--border2)}
+.scresult{font-family:var(--fm);font-size:1.35rem;font-weight:500;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.sc1 .scresult{color:var(--gold2)}.sc2 .scresult{color:var(--teal)}.sc3 .scresult{color:var(--blue)}
+.scrssub{font-size:11px;color:var(--text3);margin-top:3px;font-family:var(--ff)}
+
+/* GOAL */
+.gg{display:grid;grid-template-columns:360px 1fr;gap:1.8rem}
+.gouts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+/* RULE 72 */
+.r72{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rsm);padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;margin-top:1rem}
+.r72num{font-family:var(--fd);font-size:2.5rem;color:var(--gold);line-height:1;flex-shrink:0}
+.r72txt{font-size:13px;color:var(--text2)}
+.r72txt strong{color:var(--text);font-weight:500}
+
+/* INFO BOXES */
+.ibox{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:var(--rsm);padding:11px 14px;font-size:13px;color:var(--text2);line-height:1.6;margin-top:1.1rem}
+.ibox strong{color:var(--gold2);font-weight:500}
+.wbox{background:rgba(224,96,96,.06);border:1px solid rgba(224,96,96,.2);border-radius:var(--rsm);padding:11px 14px;font-size:13px;color:var(--text2);margin-top:8px}
+.wbox strong{color:var(--red);font-weight:500}
+
+/* SECTION HEAD */
+.sh{margin-bottom:1.4rem}
+.sh h1,.sh h2{font-family:var(--fd);font-size:1.3rem;font-weight:400;color:var(--text)}
+.sh p{font-size:13px;color:var(--text3);margin-top:4px}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .cols,.gg{grid-template-columns:1fr}
+  .scenarios{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start}
+  .page{padding:1.2rem 1rem 2rem}
+  nav{padding:0 1rem}
+  .metrics.three{grid-template-columns:repeat(2,1fr)}
+  .faq-cols{grid-template-columns:1fr!important}
+}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- AD TOP BANNER -->
+<div class="ad-banner">
+  <div class="ad-label">Publicité</div>
+  <ins class="adsbygoogle" style="display:block;width:100%;height:90px"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111"
+    data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+</div>
+
+<header>
+  <div>
+    <div class="logo">Intérêts <span>Composés</span></div>
+    <div class="tagline">Simulateur avancé · Fiscalité · Inflation · Scénarios</div>
+  </div>
+</header>
+
+<nav role="navigation" aria-label="Navigation principale">
+  <button class="tab active" onclick="showPage('simulateur',this)" aria-current="page">Simulateur</button>
+  <button class="tab" onclick="showPage('comparateur',this)">Comparateur</button>
+  <button class="tab" onclick="showPage('objectif',this)">Objectif</button>
+  <button class="tab" onclick="showPage('tableau',this)">Tableau annuel</button>
+  <button class="tab" onclick="showPage('faq',this)">À savoir</button>
+</nav>
+
+<main>
+
+<!-- ════════ PAGE 1 : SIMULATEUR ════════ -->
+<div class="page active" id="page-simulateur">
+<div class="cols">
+
+<!-- CONTROLS -->
+<div>
+<div class="panel">
+  <div class="ptitle">Capital &amp; rendement</div>
+
+  <div class="cg">
+    <div class="cl"><span>Capital initial</span><small>€</small></div>
+    <div class="crow">
+      <input type="range" id="r-capital" min="100" max="500000" step="100" value="10000" oninput="sS('capital')">
+      <input type="number" class="ni" id="n-capital" min="0" max="10000000" step="100" value="10000" oninput="sI('capital')" onblur="clamp('capital',0,10000000)">
+      <span class="unit">€</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Taux annuel brut</span><small>%</small></div>
+    <div class="crow">
+      <input type="range" id="r-rate" min="0.1" max="25" step="0.1" value="7" oninput="sS('rate')">
+      <input type="number" class="ni" id="n-rate" min="0.1" max="100" step="0.1" value="7" oninput="sI('rate')" onblur="clamp('rate',0.1,100)">
+      <span class="unit">%</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Durée</span><small>ans</small></div>
+    <div class="crow">
+      <input type="range" id="r-years" min="1" max="60" step="1" value="25" oninput="sS('years')">
+      <input type="number" class="ni" id="n-years" min="1" max="100" step="1" value="25" oninput="sI('years')" onblur="clamp('years',1,100)">
+      <span class="unit">ans</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ptitle">Versements réguliers</div>
+
+  <div class="cg" style="margin-bottom:10px">
+    <div class="cl" style="margin-bottom:7px"><span>Fréquence</span></div>
+    <div class="seg" id="seg-freq">
+      <button class="sb" onclick="setFreq('weekly',this)">Hebdo</button>
+      <button class="sb active" onclick="setFreq('monthly',this)">Mensuel</button>
+      <button class="sb" onclick="setFreq('quarterly',this)">Trimestr.</button>
+      <button class="sb" onclick="setFreq('yearly',this)">Annuel</button>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span id="contrib-label">Versement mensuel</span><small>€</small></div>
+    <div class="crow">
+      <input type="range" id="r-contrib" min="0" max="5000" step="10" value="200" oninput="sS('contrib')">
+      <input type="number" class="ni" id="n-contrib" min="0" max="100000" step="10" value="200" oninput="sI('contrib')" onblur="clamp('contrib',0,100000)">
+      <span class="unit">€</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Hausse annuelle des versements</span><small>%/an</small></div>
+    <div class="crow">
+      <input type="range" id="r-contribgrow" min="0" max="15" step="0.5" value="0" oninput="sS('contribgrow')">
+      <input type="number" class="ni" id="n-contribgrow" min="0" max="50" step="0.5" value="0" oninput="sI('contribgrow')" onblur="clamp('contribgrow',0,50)">
+      <span class="unit">%</span>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="ptitle">Options avancées</div>
+
+  <div class="cg">
+    <div class="cl" style="margin-bottom:7px"><span>Fréquence de capitalisation</span></div>
+    <select id="sel-compound" onchange="updateAll()">
+      <option value="1">Annuelle (×1/an)</option>
+      <option value="2">Semestrielle (×2/an)</option>
+      <option value="4">Trimestrielle (×4/an)</option>
+      <option value="12" selected>Mensuelle (×12/an)</option>
+      <option value="365">Quotidienne (×365/an)</option>
+    </select>
+  </div>
+
+  <div class="cg" style="margin-top:10px">
+    <div class="cl"><span>Fiscalité sur les plus-values</span><small>%</small></div>
+    <div class="crow">
+      <input type="range" id="r-tax" min="0" max="60" step="1" value="30" oninput="sS('tax')">
+      <input type="number" class="ni" id="n-tax" min="0" max="90" step="1" value="30" oninput="sI('tax')" onblur="clamp('tax',0,90)">
+      <span class="unit">%</span>
+    </div>
+    <div class="presets">
+      <button class="pbtn" onclick="preset('tax',0)">Exonéré 0%</button>
+      <button class="pbtn" onclick="preset('tax',17.2)">PS 17,2%</button>
+      <button class="pbtn" onclick="preset('tax',30)">PFU 30%</button>
+      <button class="pbtn" onclick="preset('tax',45)">TMI 45%</button>
+    </div>
+    <div class="ibox" style="margin-top:8px;font-size:12px">
+      <strong>Assiette :</strong> impôt = taux × (capital final − total versé). Le capital versé n'est jamais taxé.
+    </div>
+  </div>
+
+  <div class="cg" style="margin-top:10px">
+    <div class="cl"><span>Inflation annuelle</span><small>%</small></div>
+    <div class="crow">
+      <input type="range" id="r-inflation" min="0" max="15" step="0.1" value="2" oninput="sS('inflation')">
+      <input type="number" class="ni" id="n-inflation" min="0" max="50" step="0.1" value="2" oninput="sI('inflation')" onblur="clamp('inflation',0,50)">
+      <span class="unit">%</span>
+    </div>
+    <div class="presets">
+      <button class="pbtn" onclick="preset('inflation',0)">0%</button>
+      <button class="pbtn" onclick="preset('inflation',1.5)">Faible 1,5%</button>
+      <button class="pbtn" onclick="preset('inflation',2)">BCE 2%</button>
+      <button class="pbtn" onclick="preset('inflation',3.5)">Haute 3,5%</button>
+    </div>
+    <div class="ibox" style="margin-top:8px;font-size:12px">
+      <strong>Pouvoir d'achat réel :</strong> Net fiscal ÷ (1+inflation)<sup>années</sup>. Exprime votre gain en euros d'aujourd'hui.
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div class="tgrow"><label>Afficher valeur réelle (hors inflation)</label><label class="tgl"><input type="checkbox" id="chk-real" onchange="updateAll()"><span class="sl"></span></label></div>
+  <div class="tgrow"><label>Comparer aux intérêts simples</label><label class="tgl"><input type="checkbox" id="chk-simple" checked onchange="updateAll()"><span class="sl"></span></label></div>
+  <div class="tgrow"><label>Courbe net fiscal sur graphe</label><label class="tgl"><input type="checkbox" id="chk-net" onchange="updateAll()"><span class="sl"></span></label></div>
+</div>
+
+<!-- AD sidebar -->
+<div style="text-align:center;margin-top:1rem">
+  <div class="ad-label">Publicité</div>
+  <ins class="adsbygoogle" style="display:block;width:300px;height:250px;margin:0 auto"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="rectangle"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+</div>
+</div><!-- /left -->
+
+<!-- RESULTS -->
+<div>
+  <div class="metrics" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.2rem">
+    <div class="metric"><div class="mlabel">Capital final brut</div><div class="mval g" id="m-final">—</div><div class="msub" id="m-mult">—</div></div>
+    <div class="metric"><div class="mlabel">Net après impôts</div><div class="mval t" id="m-net">—</div><div class="msub" id="m-net-sub">—</div></div>
+    <div class="metric"><div class="mlabel">Pouvoir d'achat réel</div><div class="mval" id="m-real">—</div><div class="msub" id="m-real-sub">—</div></div>
+    <div class="metric"><div class="mlabel">Total versé</div><div class="mval" id="m-invested">—</div><div class="msub">capital + versements</div></div>
+    <div class="metric"><div class="mlabel">Plus-values brutes</div><div class="mval b" id="m-gains">—</div><div class="msub" id="m-gains-pct">—</div></div>
+    <div class="metric"><div class="mlabel">Impôts à régler</div><div class="mval r" id="m-tax-amt">—</div><div class="msub" id="m-tax-sub">—</div></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.3rem">
+    <div class="ctitle">Évolution du capital</div>
+    <div class="legend" id="main-legend"></div>
+    <div class="cwrap"><canvas id="mainChart"></canvas></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem">
+    <div class="panel">
+      <div class="ctitle">Répartition finale</div>
+      <div style="position:relative;height:175px"><canvas id="pieChart"></canvas></div>
+      <div id="pie-legend" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="r72"><div class="r72num" id="r72-val">—</div><div class="r72txt"><strong>Règle des 72</strong><br>Capital × 2 en <span id="r72-years">—</span> ans.</div></div>
+      <div class="metric"><div class="mlabel">Taux réel net (après inflation &amp; impôts)</div><div class="mval" id="m-real-rate">—</div><div class="msub" id="m-rr-sub">—</div></div>
+      <div class="metric"><div class="mlabel">TEG (taux effectif global)</div><div class="mval" id="m-teg">—</div><div class="msub">selon capitalisation choisie</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /cols -->
+</div><!-- /page-simulateur -->
+
+
+<!-- ════════ PAGE 2 : COMPARATEUR ════════ -->
+<div class="page" id="page-comparateur">
+<div class="sh"><h2>Comparer 3 scénarios</h2><p>Entrez directement vos valeurs pour comparer différentes stratégies.</p></div>
+
+<div style="text-align:center;margin-bottom:1.4rem">
+  <div class="ad-label">Publicité</div>
+  <ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+</div>
+
+<div class="scenarios">
+  <div class="scenario sc1">
+    <span class="sclabel">Scénario A</span>
+    <div class="scctrl"><label>Capital initial (€)</label><input type="number" class="ci" data-sc="0" data-key="capital" value="5000" min="0"></div>
+    <div class="scctrl"><label>Taux annuel (%)</label><input type="number" class="ci" data-sc="0" data-key="rate" value="5" step="0.1" min="0"></div>
+    <div class="scctrl"><label>Durée (ans)</label><input type="number" class="ci" data-sc="0" data-key="years" value="20" min="1" max="100"></div>
+    <div class="scctrl"><label>Versement mensuel (€)</label><input type="number" class="ci" data-sc="0" data-key="monthly" value="100" min="0"></div>
+    <div class="scctrl"><label>Fiscalité sur gains (%)</label><input type="number" class="ci" data-sc="0" data-key="tax" value="30" min="0" max="90"></div>
+    <div class="scresult" id="cmp-result-0">—</div>
+    <div class="scrssub" id="cmp-sub-0">—</div>
+  </div>
+  <div class="scenario sc2">
+    <span class="sclabel">Scénario B</span>
+    <div class="scctrl"><label>Capital initial (€)</label><input type="number" class="ci" data-sc="1" data-key="capital" value="10000" min="0"></div>
+    <div class="scctrl"><label>Taux annuel (%)</label><input type="number" class="ci" data-sc="1" data-key="rate" value="7" step="0.1" min="0"></div>
+    <div class="scctrl"><label>Durée (ans)</label><input type="number" class="ci" data-sc="1" data-key="years" value="20" min="1" max="100"></div>
+    <div class="scctrl"><label>Versement mensuel (€)</label><input type="number" class="ci" data-sc="1" data-key="monthly" value="200" min="0"></div>
+    <div class="scctrl"><label>Fiscalité sur gains (%)</label><input type="number" class="ci" data-sc="1" data-key="tax" value="30" min="0" max="90"></div>
+    <div class="scresult" id="cmp-result-1">—</div>
+    <div class="scrssub" id="cmp-sub-1">—</div>
+  </div>
+  <div class="scenario sc3">
+    <span class="sclabel">Scénario C</span>
+    <div class="scctrl"><label>Capital initial (€)</label><input type="number" class="ci" data-sc="2" data-key="capital" value="20000" min="0"></div>
+    <div class="scctrl"><label>Taux annuel (%)</label><input type="number" class="ci" data-sc="2" data-key="rate" value="9" step="0.1" min="0"></div>
+    <div class="scctrl"><label>Durée (ans)</label><input type="number" class="ci" data-sc="2" data-key="years" value="20" min="1" max="100"></div>
+    <div class="scctrl"><label>Versement mensuel (€)</label><input type="number" class="ci" data-sc="2" data-key="monthly" value="300" min="0"></div>
+    <div class="scctrl"><label>Fiscalité sur gains (%)</label><input type="number" class="ci" data-sc="2" data-key="tax" value="30" min="0" max="90"></div>
+    <div class="scresult" id="cmp-result-2">—</div>
+    <div class="scrssub" id="cmp-sub-2">—</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ctitle">Évolution comparée</div>
+  <div class="legend">
+    <div class="li"><div class="ld" style="background:var(--gold)"></div>Scénario A</div>
+    <div class="li"><div class="ld" style="background:var(--teal)"></div>Scénario B</div>
+    <div class="li"><div class="ld" style="background:var(--blue)"></div>Scénario C</div>
+  </div>
+  <div class="cwrap" style="height:320px"><canvas id="cmpChart"></canvas></div>
+</div>
+</div><!-- /comparateur -->
+
+
+<!-- ════════ PAGE 3 : OBJECTIF ════════ -->
+<div class="page" id="page-objectif">
+<div class="sh"><h2>Calculateur d'objectif</h2><p>Définissez un capital net cible : le simulateur calcule votre versement mensuel nécessaire.</p></div>
+<div class="gg">
+<div>
+<div class="panel">
+  <div class="ptitle">Votre objectif</div>
+
+  <div class="cg">
+    <div class="cl"><span>Capital net cible (après impôts)</span><small>€</small></div>
+    <div class="crow">
+      <input type="range" id="gr-target" min="10000" max="5000000" step="1000" value="500000" oninput="gS('target')">
+      <input type="number" class="ni" id="gn-target" min="0" max="100000000" step="1000" value="500000" oninput="gI('target')" onblur="gC('target',0,100000000)">
+      <span class="unit">€</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Taux annuel estimé</span><small>%</small></div>
+    <div class="crow">
+      <input type="range" id="gr-rate" min="0.1" max="20" step="0.1" value="7" oninput="gS('rate')">
+      <input type="number" class="ni" id="gn-rate" min="0.1" max="100" step="0.1" value="7" oninput="gI('rate')" onblur="gC('rate',0.1,100)">
+      <span class="unit">%</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Durée disponible</span><small>ans</small></div>
+    <div class="crow">
+      <input type="range" id="gr-years" min="1" max="50" step="1" value="20" oninput="gS('years')">
+      <input type="number" class="ni" id="gn-years" min="1" max="100" step="1" value="20" oninput="gI('years')" onblur="gC('years',1,100)">
+      <span class="unit">ans</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Épargne déjà disponible</span><small>€</small></div>
+    <div class="crow">
+      <input type="range" id="gr-seed" min="0" max="200000" step="500" value="5000" oninput="gS('seed')">
+      <input type="number" class="ni" id="gn-seed" min="0" max="100000000" step="500" value="5000" oninput="gI('seed')" onblur="gC('seed',0,100000000)">
+      <span class="unit">€</span>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cl"><span>Fiscalité appliquée</span><small>%</small></div>
+    <div class="crow">
+      <input type="range" id="gr-gtax" min="0" max="60" step="1" value="30" oninput="gS('gtax')">
+      <input type="number" class="ni" id="gn-gtax" min="0" max="90" step="1" value="30" oninput="gI('gtax')" onblur="gC('gtax',0,90)">
+      <span class="unit">%</span>
+    </div>
+  </div>
+
+  <div class="ibox"><strong>Méthode :</strong> le versement mensuel calculé vous permet d'atteindre exactement votre capital <em>net après impôts</em> à l'échéance. La fiscalité porte uniquement sur les plus-values réalisées.</div>
+</div>
+</div>
+
+<div>
+  <div class="gouts">
+    <div class="metric"><div class="mlabel">Versement mensuel nécessaire</div><div class="mval g" id="g-monthly">—</div><div class="msub">pour atteindre la cible nette</div></div>
+    <div class="metric"><div class="mlabel">Total versé</div><div class="mval" id="g-invested">—</div><div class="msub">capital de départ + versements</div></div>
+    <div class="metric"><div class="mlabel">Plus-values générées</div><div class="mval t" id="g-gains">—</div><div class="msub" id="g-gains-pct">—</div></div>
+    <div class="metric"><div class="mlabel">Effort sans intérêts composés</div><div class="mval b" id="g-simple">—</div><div class="msub">versement mensuel linéaire</div></div>
+  </div>
+
+  <div class="panel" style="margin-top:1.3rem">
+    <div class="ctitle">Progression vers l'objectif</div>
+    <div class="legend">
+      <div class="li"><div class="ld" style="background:var(--gold)"></div>Brut</div>
+      <div class="li"><div class="ld" style="background:var(--teal)"></div>Net fiscal</div>
+      <div class="li"><div class="ld" style="background:rgba(201,168,76,.35)"></div>Total versé</div>
+      <div class="li"><div class="ld" style="background:rgba(91,141,246,.6)"></div>Objectif net</div>
+    </div>
+    <div class="cwrap" style="height:250px"><canvas id="goalChart"></canvas></div>
+  </div>
+
+  <div class="r72">
+    <div class="r72num" id="g-saving">—</div>
+    <div class="r72txt"><strong>Économie vs linéaire</strong><br>Les intérêts composés vous évitent <span id="g-saving-txt">—</span> de versements sur la durée.</div>
+  </div>
+</div>
+</div>
+</div><!-- /objectif -->
+
+
+<!-- ════════ PAGE 4 : TABLEAU ════════ -->
+<div class="page" id="page-tableau">
+<div class="sh"><h2>Tableau annuel détaillé</h2><p>Basé sur les paramètres du simulateur. La fiscalité est calculée sur les plus-values cumulées à chaque fin d'année.</p></div>
+
+<div class="metrics three" style="margin-bottom:1.3rem">
+  <div class="metric"><div class="mlabel">Capital final brut</div><div class="mval g" id="tab-final">—</div></div>
+  <div class="metric"><div class="mlabel">Net après impôts</div><div class="mval t" id="tab-net">—</div></div>
+  <div class="metric"><div class="mlabel">Gains totaux</div><div class="mval b" id="tab-gains">—</div></div>
+</div>
+
+<div class="twrap">
+  <table>
+    <thead><tr>
+      <th>Année</th><th>Capital début</th><th>Versements</th><th>Intérêts</th>
+      <th>Capital fin (brut)</th><th>Plus-values cum.</th><th>Impôts cum.</th>
+      <th>Net fiscal</th><th>Valeur réelle</th>
+    </tr></thead>
+    <tbody id="table-body"></tbody>
+  </table>
+</div>
+
+<div style="text-align:center;margin-top:1.5rem">
+  <div class="ad-label">Publicité</div>
+  <ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="4444444444"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+</div>
+</div><!-- /tableau -->
+
+
+<!-- ════════ PAGE 5 : FAQ ════════ -->
+<div class="page" id="page-faq">
+<div class="sh"><h1>À savoir sur les intérêts composés</h1><p>Comprendre les mécanismes pour mieux investir.</p></div>
+
+<div style="display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start" class="faq-cols">
+<div>
+  <div class="panel" style="margin-bottom:1rem">
+    <div class="ptitle">Comment fonctionnent les intérêts composés ?</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.75">Les intérêts composés signifient que les intérêts générés s'ajoutent au capital et produisent eux-mêmes des intérêts lors de la période suivante. C'est l'effet boule de neige. La formule est :</p>
+    <div style="background:var(--bg3);border-radius:var(--rsm);padding:11px 15px;margin:11px 0;font-family:var(--fm);font-size:14px;color:var(--gold2)">C_final = C × (1 + r/n)^(n×t)</div>
+    <p style="font-size:13px;color:var(--text3)">r = taux annuel · n = capitalisations par an · t = durée en années</p>
+  </div>
+
+  <div class="panel" style="margin-bottom:1rem">
+    <div class="ptitle">Fiscalité : comment est-elle calculée ici ?</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.75">La fiscalité s'applique <strong style="color:var(--text)">uniquement sur les plus-values</strong> (gains = capital final − total versé). En France, le PFU (Prélèvement Forfaitaire Unique) est de 30% : 12,8% IR + 17,2% prélèvements sociaux.</p>
+    <div class="wbox"><strong>Important :</strong> ce simulateur applique la fiscalité à l'échéance (fiscalité différée). En réalité, le traitement varie selon le véhicule d'investissement (PEA, assurance-vie, CTO…).</div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1rem">
+    <div class="ptitle">Inflation et pouvoir d'achat réel</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.75">L'inflation érode le pouvoir d'achat. Ce simulateur distingue clairement :</p>
+    <ul style="font-size:14px;color:var(--text2);padding-left:1.2rem;margin-top:8px;line-height:2.1">
+      <li><strong style="color:var(--text)">Capital nominal</strong> : la somme réelle que vous aurez en euros futurs.</li>
+      <li><strong style="color:var(--text)">Pouvoir d'achat réel</strong> : capital net ÷ (1+inflation)^années. Exprime votre richesse en euros d'aujourd'hui, après impôts et érosion monétaire.</li>
+      <li><strong style="color:var(--text)">Taux réel net</strong> : ((C_net/C_initial)^(1/n) − 1) − inflation. C'est votre vrai rendement après tout.</li>
+    </ul>
+  </div>
+
+  <div class="panel" style="margin-bottom:1rem">
+    <div class="ptitle">La règle des 72</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.75">Divisez 72 par le taux pour estimer en combien d'années votre capital double. À 8%, cela donne 72/8 = 9 ans. Valable entre 3% et 12%.</p>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">TEG : Taux Effectif Global</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.75">Le TEG tient compte de la fréquence de capitalisation. Un taux nominal de 7% capitalisé mensuellement donne un TEG de (1 + 0,07/12)^12 − 1 ≈ 7,229%. Plus la capitalisation est fréquente, plus le TEG augmente.</p>
+  </div>
+</div>
+
+<div>
+  <div style="text-align:center">
+    <div class="ad-label">Publicité</div>
+    <ins class="adsbygoogle" style="display:block;width:300px;height:600px"
+      data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="rectangle"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
+  </div>
+</div>
+</div>
+</div><!-- /faq -->
+
+</main>
+
+<footer style="border-top:1px solid var(--border);padding:1.4rem 2.5rem;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+  <div style="font-size:12px;color:var(--text3)">Simulateur pédagogique — ne constitue pas un conseil financier.</div>
+  <div style="font-size:12px;color:var(--text3)">Consultez un conseiller en gestion de patrimoine pour vos décisions d'investissement.</div>
+</footer>
+
+<script>
+// ─── CONSTANTS ───
+const freqMap={weekly:52,monthly:12,quarterly:4,yearly:1};
+const freqLabels={weekly:'Versement hebdomadaire',monthly:'Versement mensuel',quarterly:'Versement trimestriel',yearly:'Versement annuel'};
+let freq='monthly';
+let mainChart,pieChart,cmpChart,goalChart;
+
+// ─── FORMAT ───
+const fmt  = v=>Math.round(v).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const fmtP = (v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+' %';
+const fmtR = v=>v.toFixed(3)+' %';
+
+// ─── SLIDER ↔ INPUT SYNC ───
+function sS(k){const v=+document.getElementById('r-'+k).value;document.getElementById('n-'+k).value=v;updateAll()}
+function sI(k){const v=+document.getElementById('n-'+k).value;const sl=document.getElementById('r-'+k);sl.value=Math.min(+sl.max,Math.max(+sl.min,v));updateAll()}
+function clamp(k,mn,mx){const el=document.getElementById('n-'+k);const v=+el.value;if(isNaN(v)||v<mn)el.value=mn;else if(v>mx)el.value=mx;sI(k)}
+function preset(k,val){document.getElementById('r-'+k).value=val;document.getElementById('n-'+k).value=val;updateAll()}
+
+// ─── GOAL SYNC ───
+const gMap={target:'gr-target',rate:'gr-rate',years:'gr-years',seed:'gr-seed',gtax:'gr-gtax'};
+function gS(k){document.getElementById('gn-'+k).value=+document.getElementById(gMap[k]).value;updateGoal()}
+function gI(k){const el=document.getElementById('gn-'+k);const sl=document.getElementById(gMap[k]);sl.value=Math.min(+sl.max,Math.max(+sl.min,+el.value));updateGoal()}
+function gC(k,mn,mx){const el=document.getElementById('gn-'+k);const v=+el.value;if(isNaN(v)||v<mn)el.value=mn;else if(v>mx)el.value=mx;gI(k)}
+
+// ─── NAV ───
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.removeAttribute('aria-current')});
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');btn.setAttribute('aria-current','page');
+  if(id==='tableau')buildTable();
+  if(id==='comparateur')updateComparator();
+  if(id==='objectif')updateGoal();
+}
+function setFreq(f,el){
+  freq=f;
+  document.querySelectorAll('#seg-freq .sb').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('contrib-label').textContent=freqLabels[f];
+  updateAll();
+}
+
+// ─── CORE CALC ───
+// Calcul annuel rigoureux avec fréquence de capitalisation séparée.
+// r_eff = (1 + r_nom/compoundN)^compoundN - 1 = taux annuel effectif
+// Les versements sont distribués uniformément en cours d'année (hypothèse mi-période).
+function calcYearly(capital,rate,years,contribPerPeriod,ppy,compN,contribGrow){
+  const rNom=rate/100;
+  const rEff=Math.pow(1+rNom/compN,compN)-1; // TEG
+  const rows=[];
+  let bal=capital,totInv=capital,contrib=contribPerPeriod;
+  for(let y=1;y<=years;y++){
+    const start=bal;
+    const annC=contrib*ppy; // versements de l'année
+    // Intérêts sur solde de début d'année (pleine année)
+    const intBal=start*rEff;
+    // Intérêts sur versements (entrée en cours d'année, moyenne mi-année)
+    const intC=annC*(rEff/2);
+    const interest=intBal+intC;
+    bal=start+annC+interest;
+    totInv+=annC;
+    rows.push({year:y,start,contrib:annC,interest,end:bal,totInv,gains:bal-totInv});
+    if(contribGrow>0)contrib*=(1+contribGrow/100);
+  }
+  return{rows,rEff};
+}
+
+// ─── PAGE 1 ───
+function updateAll(){
+  const cap  =+document.getElementById('n-capital').value;
+  const rate =+document.getElementById('n-rate').value;
+  const yrs  =+document.getElementById('n-years').value;
+  const ctrb =+document.getElementById('n-contrib').value;
+  const cgrow=+document.getElementById('n-contribgrow').value;
+  const compN=+document.getElementById('sel-compound').value;
+  const taxR =+document.getElementById('n-tax').value/100;
+  const inf  =+document.getElementById('n-inflation').value/100;
+  const ppy  =freqMap[freq];
+
+  const{rows,rEff}=calcYearly(cap,rate,yrs,ctrb,ppy,compN,cgrow);
+  const last=rows[rows.length-1];
+  const brutFinal=last.end;
+  const totInv=last.totInv;
+  // Plus-values = brut - total versé (le capital versé n'est JAMAIS taxé)
+  const gains=Math.max(0,brutFinal-totInv);
+  const taxAmt=gains*taxR;         // impôt uniquement sur les gains
+  const netFinal=brutFinal-taxAmt; // net après impôts
+  // Pouvoir d'achat réel = net exprimé en euros d'aujourd'hui
+  const realVal=netFinal/Math.pow(1+inf,yrs);
+  // Taux nominal net annualisé du placement
+  const nomNetRate=Math.pow(netFinal/Math.max(cap,1),1/yrs)-1;
+  // Taux réel net : Fisher equation
+  const realNetRate=(1+nomNetRate)/(1+inf)-1;
+  const teg=rEff*100;
+
+  // Metrics
+  document.getElementById('m-final').textContent=fmt(brutFinal);
+  document.getElementById('m-mult').textContent='×'+( brutFinal/cap).toFixed(2)+' le capital initial';
+  document.getElementById('m-net').textContent=fmt(netFinal);
+  document.getElementById('m-net-sub').textContent='−'+fmt(taxAmt)+' d\'impôts ('+Math.round(taxR*100)+'% × gains)';
+  document.getElementById('m-real').textContent=fmt(realVal);
+  document.getElementById('m-real-sub').textContent='net corrigé '+(inf*100).toFixed(1)+'%/an inflation';
+  document.getElementById('m-invested').textContent=fmt(totInv);
+  document.getElementById('m-gains').textContent=fmt(gains);
+  document.getElementById('m-gains-pct').textContent=fmtP(gains/Math.max(totInv,1)*100)+' du total versé';
+  document.getElementById('m-tax-amt').textContent=fmt(taxAmt);
+  document.getElementById('m-tax-sub').textContent=Math.round(taxR*100)+'% × '+fmt(gains)+' de plus-values';
+  document.getElementById('m-teg').textContent=fmtR(teg);
+  document.getElementById('m-real-rate').textContent=fmtP(realNetRate*100);
+  document.getElementById('m-rr-sub').textContent='après '+( inf*100).toFixed(1)+'% inflation & '+Math.round(taxR*100)+'% fiscalité';
+  const r72=(72/rate).toFixed(1);
+  document.getElementById('r72-val').textContent=r72;
+  document.getElementById('r72-years').textContent=r72;
+
+  // Chart data
+  const labels=['Départ',...rows.map(r=>r.year+'a')];
+  const invV=[cap,...rows.map(r=>Math.round(r.totInv))];
+  const intV=[0,...rows.map(r=>Math.round(Math.max(0,r.gains)))];
+  const netV=[cap,...rows.map(r=>Math.round(r.end-Math.max(0,r.gains)*taxR))];
+  const realV=netV.map((v,i)=>Math.round(v/Math.pow(1+inf,i)));
+  // Intérêts simples (comparaison)
+  const simpV=[cap,...rows.map(r=>{
+    const si=cap*(rate/100)*r.year;
+    return Math.round(r.totInv+si);
+  })];
+
+  const showSimple=document.getElementById('chk-simple').checked;
+  const showNet=document.getElementById('chk-net').checked;
+  const showReal=document.getElementById('chk-real').checked;
+
+  const datasets=[
+    {label:'Capital versé',data:invV,backgroundColor:'rgba(201,168,76,.35)',borderColor:'transparent',fill:true,stack:'c',tension:.4,pointRadius:0},
+    {label:'Intérêts composés',data:intV,backgroundColor:'rgba(91,141,246,.4)',borderColor:'#5b8df6',fill:true,stack:'c',tension:.4,pointRadius:0},
+  ];
+  if(showSimple)datasets.push({label:'Intérêts simples',data:simpV,borderColor:'rgba(239,159,39,.7)',borderWidth:1.5,borderDash:[5,4],fill:false,type:'line',tension:.4,pointRadius:0,backgroundColor:'transparent',stack:'s'});
+  if(showNet)datasets.push({label:'Net fiscal',data:netV,borderColor:'rgba(79,200,176,.85)',borderWidth:1.5,borderDash:[3,3],fill:false,type:'line',tension:.4,pointRadius:0,backgroundColor:'transparent'});
+  if(showReal)datasets.push({label:'Valeur réelle (net)',data:realV,borderColor:'rgba(79,200,176,.45)',borderWidth:1,borderDash:[2,3],fill:false,type:'line',tension:.4,pointRadius:0,backgroundColor:'transparent'});
+
+  document.getElementById('main-legend').innerHTML=datasets.map(ds=>{
+    const c=ds.borderColor&&ds.borderColor!=='transparent'?ds.borderColor:ds.backgroundColor;
+    return`<div class="li"><div class="ld" style="background:${c}"></div>${ds.label}</div>`;
+  }).join('');
+
+  if(mainChart)mainChart.destroy();
+  mainChart=new Chart(document.getElementById('mainChart'),{
+    type:'bar',data:{labels,datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+fmt(ctx.parsed.y)}}},
+      scales:{
+        x:{stacked:true,ticks:{maxTicksLimit:12,color:'#5a5855',font:{size:11},autoSkip:true},grid:{display:false}},
+        y:{stacked:true,ticks:{color:'#5a5855',font:{size:11},callback:v=>fmt(v)},grid:{color:'rgba(255,255,255,.04)'}}
+      }}
+  });
+
+  // Donut
+  const pData=[Math.round(totInv),Math.round(gains-taxAmt),Math.round(taxAmt)];
+  const pColors=['#c9a84c','#5b8df6','#e06060'];
+  const pLabels=['Capital versé','Gains nets','Impôts'];
+  if(pieChart)pieChart.destroy();
+  pieChart=new Chart(document.getElementById('pieChart'),{
+    type:'doughnut',
+    data:{labels:pLabels,datasets:[{data:pData,backgroundColor:pColors,borderWidth:0,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+fmt(ctx.parsed)+' ('+Math.round(ctx.parsed/brutFinal*100)+'%)'}}}}
+  });
+  document.getElementById('pie-legend').innerHTML=pLabels.map((l,i)=>`
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:9px;height:9px;border-radius:2px;background:${pColors[i]};flex-shrink:0"></div>
+      <div>
+        <div style="font-size:12px;color:var(--text2)">${l}</div>
+        <div style="font-size:12px;font-family:var(--fm);color:var(--text)">${fmt(pData[i])} <span style="color:var(--text3);font-size:11px">(${Math.round(pData[i]/brutFinal*100)}%)</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── PAGE 2 ───
+function getCmp(sc){const r={};document.querySelectorAll(`.ci[data-sc="${sc}"]`).forEach(i=>r[i.dataset.key]=+i.value||0);return r}
+function updateComparator(){
+  const colors=['#c9a84c','#4fc8b0','#5b8df6'];
+  const maxY=Math.max(...[0,1,2].map(i=>getCmp(i).years||1));
+  const labels=['Départ',...Array.from({length:maxY},(_,i)=>(i+1)+'a')];
+  const datasets=[0,1,2].map((sc,i)=>{
+    const s=getCmp(sc);
+    if(!s.capital&&!s.monthly){
+      document.getElementById(`cmp-result-${sc}`).textContent='—';
+      document.getElementById(`cmp-sub-${sc}`).textContent='';
+      return{label:['A','B','C'][sc],data:Array(maxY+1).fill(0),borderColor:colors[i],borderWidth:2,fill:false,tension:.4,pointRadius:0,backgroundColor:'transparent'};
+    }
+    const{rows}=calcYearly(s.capital||0,s.rate||0,s.years||1,s.monthly||0,12,12,0);
+    const last=rows[rows.length-1];
+    const gains=Math.max(0,last.end-last.totInv);
+    const tax=gains*(s.tax||0)/100;
+    const net=last.end-tax;
+    document.getElementById(`cmp-result-${sc}`).textContent=fmt(last.end);
+    document.getElementById(`cmp-sub-${sc}`).textContent='Net : '+fmt(net)+' · Gains : '+fmt(gains);
+    const vals=[s.capital||0,...rows.map(r=>Math.round(r.end))];
+    while(vals.length<maxY+1)vals.push(vals[vals.length-1]);
+    return{label:['A','B','C'][sc],data:vals,borderColor:colors[i],borderWidth:2,fill:false,tension:.4,pointRadius:0,backgroundColor:'transparent'};
+  });
+  if(cmpChart)cmpChart.destroy();
+  cmpChart=new Chart(document.getElementById('cmpChart'),{
+    type:'line',data:{labels,datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+fmt(ctx.parsed.y)}}},
+      scales:{
+        x:{ticks:{maxTicksLimit:12,color:'#5a5855',font:{size:11}},grid:{color:'rgba(255,255,255,.04)'}},
+        y:{ticks:{color:'#5a5855',font:{size:11},callback:v=>fmt(v)},grid:{color:'rgba(255,255,255,.04)'}}
+      }}
+  });
+}
+document.querySelectorAll('.ci').forEach(el=>el.addEventListener('input',updateComparator));
+
+// ─── PAGE 3 ─── Calcul avec objectif NET après impôts
+// Résolution analytique :
+//   net = brut*(1-taxR) + totInv*taxR   [car net = brut - (brut-totInv)*taxR]
+//   brut = FV_seed + PMT * annuityFactor
+//   totInv = seed + PMT * nm
+//   On substitue et on isole PMT.
+function updateGoal(){
+  const target=+document.getElementById('gn-target').value;
+  const rate  =+document.getElementById('gn-rate').value;
+  const years =+document.getElementById('gn-years').value;
+  const seed  =+document.getElementById('gn-seed').value;
+  const taxR  =+document.getElementById('gn-gtax').value/100;
+  const r=rate/100,rm=r/12,nm=years*12;
+
+  const fvSeed=seed*Math.pow(1+r,years);
+  const annuF=(Math.pow(1+rm,nm)-1)/rm; // facteur de rente
+
+  let PMT=0;
+  if(taxR<1){
+    // net = [fvSeed + PMT*annuF]*(1-taxR) + [seed + PMT*nm]*taxR = target
+    // target = fvSeed*(1-taxR) + PMT*annuF*(1-taxR) + seed*taxR + PMT*nm*taxR
+    // PMT * [annuF*(1-taxR) + nm*taxR] = target - fvSeed*(1-taxR) - seed*taxR
+    const lhs=target-fvSeed*(1-taxR)-seed*taxR;
+    const coeff=annuF*(1-taxR)+nm*taxR;
+    PMT=coeff>0?Math.max(0,lhs/coeff):0;
+  }
+
+  const totInv=seed+PMT*nm;
+  const brutFinal=fvSeed+PMT*annuF;
+  const gains=Math.max(0,brutFinal-totInv);
+  const taxAmt=gains*taxR;
+  const netFinal=brutFinal-taxAmt;
+  const PMT_lin=target>seed?(target-seed)/nm:0;
+  const saving=Math.max(0,(PMT_lin-PMT)*nm);
+
+  document.getElementById('g-monthly').textContent=fmt(PMT);
+  document.getElementById('g-invested').textContent=fmt(totInv);
+  document.getElementById('g-gains').textContent=fmt(gains);
+  document.getElementById('g-gains-pct').textContent=Math.round(gains/Math.max(brutFinal,1)*100)+'% du capital brut';
+  document.getElementById('g-simple').textContent=fmt(PMT_lin);
+  document.getElementById('g-saving').textContent=fmt(saving);
+  document.getElementById('g-saving-txt').textContent=fmt(saving);
+
+  const{rows}=calcYearly(seed,rate,years,PMT,12,12,0);
+  const labels=['Départ',...rows.map(r=>r.year+'a')];
+  const brutV=[seed,...rows.map(r=>Math.round(r.end))];
+  const netV=brutV.map((v,i)=>{
+    const inv=i===0?seed:rows[i-1].totInv+rows[i-1].contrib;
+    const g=Math.max(0,v-(i===0?seed:rows[i-1].totInv));
+    return Math.round(v-g*taxR);
+  });
+  const invV=[seed,...rows.map(r=>Math.round(r.totInv))];
+  const tLine=Array(labels.length).fill(Math.round(target));
+
+  if(goalChart)goalChart.destroy();
+  goalChart=new Chart(document.getElementById('goalChart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Brut',data:brutV,borderColor:'#c9a84c',borderWidth:2,fill:true,backgroundColor:'rgba(201,168,76,.1)',tension:.4,pointRadius:0},
+      {label:'Net',data:netV,borderColor:'#4fc8b0',borderWidth:2,fill:false,tension:.4,pointRadius:0,backgroundColor:'transparent'},
+      {label:'Versé',data:invV,borderColor:'rgba(201,168,76,.3)',borderWidth:1,borderDash:[4,3],fill:false,tension:.4,pointRadius:0,backgroundColor:'transparent'},
+      {label:'Objectif',data:tLine,borderColor:'rgba(91,141,246,.65)',borderWidth:1.5,borderDash:[6,4],fill:false,pointRadius:0,backgroundColor:'transparent'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+fmt(ctx.parsed.y)}}},
+      scales:{
+        x:{ticks:{maxTicksLimit:10,color:'#5a5855',font:{size:11}},grid:{color:'rgba(255,255,255,.04)'}},
+        y:{ticks:{color:'#5a5855',font:{size:11},callback:v=>fmt(v)},grid:{color:'rgba(255,255,255,.04)'}}
+      }}
+  });
+}
+
+// ─── PAGE 4 ───
+function buildTable(){
+  const cap  =+document.getElementById('n-capital').value;
+  const rate =+document.getElementById('n-rate').value;
+  const yrs  =+document.getElementById('n-years').value;
+  const ctrb =+document.getElementById('n-contrib').value;
+  const cgrow=+document.getElementById('n-contribgrow').value;
+  const compN=+document.getElementById('sel-compound').value;
+  const taxR =+document.getElementById('n-tax').value/100;
+  const inf  =+document.getElementById('n-inflation').value/100;
+  const ppy  =freqMap[freq];
+
+  const{rows}=calcYearly(cap,rate,yrs,ctrb,ppy,compN,cgrow);
+  const last=rows[rows.length-1];
+  const gains=Math.max(0,last.end-last.totInv);
+  const tax=gains*taxR;
+  const net=last.end-tax;
+  document.getElementById('tab-final').textContent=fmt(last.end);
+  document.getElementById('tab-net').textContent=fmt(net);
+  document.getElementById('tab-gains').textContent=fmt(gains);
+
+  document.getElementById('table-body').innerHTML=rows.map(r=>{
+    const g=Math.max(0,r.gains);
+    const t=g*taxR;
+    const n=r.end-t;
+    const rv=n/Math.pow(1+inf,r.year);
+    return`<tr>
+      <td>${r.year}</td>
+      <td>${fmt(r.start)}</td>
+      <td class="p">${fmt(r.contrib)}</td>
+      <td class="p">${fmt(r.interest)}</td>
+      <td class="gt">${fmt(r.end)}</td>
+      <td class="p">${fmt(g)}</td>
+      <td class="n">−${fmt(t)}</td>
+      <td>${fmt(n)}</td>
+      <td style="color:var(--text3)">${fmt(rv)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── INIT ───
+updateAll();
+</script>
+</body>
+</html>
